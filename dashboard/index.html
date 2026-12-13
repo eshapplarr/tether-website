@@ -24,98 +24,109 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #faf8f2; color: #2a2e2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    body { background: #F7F4D5; color: #0A3323; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
     h1, h2, h3 { font-family: "Fraunces", serif; }
-    .topbar { background: #2a2e2a; color: #faf8f2; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .topbar { background: #0A3323; color: #F7F4D5; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .topbar .brand { font-family: "Fraunces", serif; font-weight: 700; font-size: 20px; }
     .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .live-tag { background: #c2edca; color: #1f3a25; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
-    .signout-btn { background: transparent; border: 1px solid #4a504a; color: #faf8f2; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+    .live-tag { background: #C5D6A3; color: #0A3323; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+    .signout-btn { background: transparent; border: 1px solid #2C4A3B; color: #F7F4D5; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 28px; }
-    .stat { background: #f3efe5; border-radius: 12px; padding: 16px; }
+    .stat { background: #ECE8C2; border-radius: 12px; padding: 16px; }
     .stat .num { font-family: "Fraunces", serif; font-size: 28px; font-weight: 700; }
-    .stat .label { font-size: 12px; color: #6a706a; }
+    .stat .label { font-size: 12px; color: #105666; }
     .section-head { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 14px; }
     .section-head h2 { font-size: 22px; font-weight: 700; }
-    .add-btn { background: #2a2e2a; color: #faf8f2; font-size: 13px; font-weight: 600; padding: 10px 18px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; }
-    .add-btn:hover { background: #1a1d1a; }
-    .dog-card, .pending-card { background: #fff; border: 1px solid #e8e4d8; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .add-btn { background: #0A3323; color: #F7F4D5; font-size: 13px; font-weight: 600; padding: 10px 18px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; }
+    .add-btn:hover { background: #105666; }
+    .dog-card, .pending-card { background: #FCFBEC; border: 1px solid #D5D2AE; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
     .dog-card.fostered { border-left: 4px solid #ddebfa; }
     .dog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
     .dog-name { font-size: 20px; font-weight: 700; }
-    .dog-meta { font-size: 13px; color: #6a706a; margin-top: 4px; }
-    .dog-bio { font-size: 13px; color: #4a504a; margin-top: 8px; line-height: 1.6; }
+    .dog-meta { font-size: 13px; color: #105666; margin-top: 4px; }
+    .dog-bio { font-size: 13px; color: #2C4A3B; margin-top: 8px; line-height: 1.6; }
     .foster-with { font-size: 13px; color: #1f4d7a; font-weight: 600; margin-top: 6px; }
     .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
     .badge.urgent { background: #fde2e2; color: #8a1f1f; }
-    .badge.standard { background: #e8f5ec; color: #1f3a25; }
+    .badge.standard { background: #E4E8C4; color: #0A3323; }
     .badge.infoster { background: #ddebfa; color: #1f4d7a; }
-    .vax { margin-top: 12px; background: #faf8f2; border-radius: 10px; padding: 10px 14px; }
-    .vax-title { font-size: 11px; font-weight: 600; color: #6a706a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .vax { margin-top: 12px; background: #F7F4D5; border-radius: 10px; padding: 10px 14px; }
+    .vax-title { font-size: 11px; font-weight: 600; color: #105666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
     .vax-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
-    .vax-ok { color: #1f7a36; font-weight: 600; }
+    .vax-ok { color: #105666; font-weight: 600; }
     .vax-soon { color: #b07a1f; font-weight: 600; }
     .vax-expired { color: #b02a2a; font-weight: 700; }
-    .matches { margin-top: 14px; border-top: 1px solid #f0ecdf; padding-top: 12px; }
-    .matches-label { font-size: 11px; font-weight: 600; color: #6a706a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
-    .match-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f6f3ea; gap: 10px; flex-wrap: wrap; }
+    .matches { margin-top: 14px; border-top: 1px solid #E3E0BF; padding-top: 12px; }
+    .matches-label { font-size: 11px; font-weight: 600; color: #105666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .match-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #E3E0BF; gap: 10px; flex-wrap: wrap; }
     .match-row:last-child { border-bottom: none; }
     .match-info .fname { font-size: 14px; font-weight: 600; }
-    .match-info .fdetail { font-size: 12px; color: #6a706a; }
-    .foster-link { color: #1f7a36; text-decoration: underline; cursor: pointer; }
-    .foster-link:hover { color: #17612b; }
+    .match-info .fdetail { font-size: 12px; color: #105666; }
+    .foster-link { color: #105666; text-decoration: underline; cursor: pointer; }
+    .foster-link:hover { color: #0A3323; }
     .score { font-family: "Fraunces", serif; font-weight: 700; font-size: 16px; }
-    .score.high { color: #1f7a36; }
+    .score.high { color: #105666; }
     .score.mid { color: #8a6d1f; }
-    .no-match, .empty-state { font-size: 13px; color: #8a908a; font-style: italic; }
-    .empty-state { background: #fff; border: 1px dashed #d8d4c8; border-radius: 16px; padding: 28px; text-align: center; }
+    .no-match, .empty-state { font-size: 13px; color: #4F6B5C; font-style: italic; }
+    .empty-state { background: #FCFBEC; border: 1px dashed #C9C6A0; border-radius: 16px; padding: 28px; text-align: center; }
     .boost-tag { font-size: 10px; background: #fde9d2; color: #8a521f; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
     .lifecycle { font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: none; cursor: pointer; font-family: inherit; }
-    .lc-matched { background: #e8f5ec; color: #1f3a25; }
+    .lc-matched { background: #E4E8C4; color: #0A3323; }
     .lc-contacted { background: #fdf3d7; color: #7a5f1f; }
     .lc-placed { background: #ddebfa; color: #1f4d7a; }
-    .lc-finished { background: #2a2e2a; color: #faf8f2; }
+    .lc-finished { background: #0A3323; color: #F7F4D5; }
     .approve-btn, .decline-btn, .action-btn { font-size: 12px; font-weight: 600; padding: 7px 16px; border-radius: 999px; border: none; cursor: pointer; font-family: inherit; }
-    .approve-btn { background: #c2edca; color: #1f3a25; }
+    .approve-btn { background: #C5D6A3; color: #0A3323; }
     .decline-btn { background: #fde2e2; color: #8a1f1f; }
     .action-btn { background: #ddebfa; color: #1f4d7a; }
-    .action-btn.dark { background: #2a2e2a; color: #faf8f2; }
-    .pending-info { font-size: 13px; color: #4a504a; margin-top: 6px; line-height: 1.6; }
-    .adopted-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e8e4d8; border-radius: 12px; padding: 12px 18px; margin-bottom: 8px; font-size: 14px; }
+    .action-btn.dark { background: #0A3323; color: #F7F4D5; }
+    .pending-info { font-size: 13px; color: #2C4A3B; margin-top: 6px; line-height: 1.6; }
+    .adopted-row { display: flex; justify-content: space-between; align-items: center; background: #FCFBEC; border: 1px solid #D5D2AE; border-radius: 12px; padding: 12px 18px; margin-bottom: 8px; font-size: 14px; }
     .adopted-row .aname { font-weight: 700; }
-    .adopted-row .adetail { font-size: 12px; color: #6a706a; }
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(42,46,42,0.5); z-index: 50; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 16px; }
-    .modal { background: #faf8f2; border-radius: 18px; max-width: 560px; width: 100%; padding: 28px; }
+    .adopted-row .adetail { font-size: 12px; color: #105666; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,51,35,0.5); z-index: 50; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 16px; }
+    .modal { background: #F7F4D5; border-radius: 18px; max-width: 560px; width: 100%; padding: 28px; }
     .modal h2 { font-size: 22px; margin-bottom: 16px; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
     .field input[type="text"], .field input[type="number"], .field input[type="date"], .field select, .field textarea {
-      width: 100%; padding: 9px 12px; border: 1px solid #d8d4c8; border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff;
+      width: 100%; padding: 9px 12px; border: 1px solid #C9C6A0; border-radius: 10px; font-size: 14px; font-family: inherit; background: #FCFBEC;
     }
     .field textarea { min-height: 70px; resize: vertical; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .check-line { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
     .check-line label { display: flex; align-items: center; gap: 6px; font-weight: 600; }
     .vax-add-row { display: grid; grid-template-columns: 2fr 1.5fr 1.5fr auto; gap: 8px; margin-bottom: 8px; align-items: end; }
-    .small-x { background: transparent; border: 1px solid #d8d4c8; border-radius: 8px; cursor: pointer; padding: 8px 10px; }
+    .small-x { background: transparent; border: 1px solid #C9C6A0; border-radius: 8px; cursor: pointer; padding: 8px 10px; }
     .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
-    .cancel-btn { background: transparent; border: 1px solid #d8d4c8; color: #4a504a; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 999px; cursor: pointer; font-family: inherit; flex: 1; }
-    .save-btn { background: #2a2e2a; color: #faf8f2; font-size: 14px; font-weight: 600; padding: 12px 20px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; flex: 2; }
-    .save-btn:disabled { background: #8a908a; }
-    .profile-section { background: #fff; border: 1px solid #e8e4d8; border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; }
-    .profile-section .ps-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6a706a; margin-bottom: 8px; }
-    .profile-section .ps-line { font-size: 13px; color: #2a2e2a; padding: 2px 0; }
-    .profile-section .ps-line span { color: #6a706a; }
+    .cancel-btn { background: transparent; border: 1px solid #C9C6A0; color: #2C4A3B; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 999px; cursor: pointer; font-family: inherit; flex: 1; }
+    .save-btn { background: #0A3323; color: #F7F4D5; font-size: 14px; font-weight: 600; padding: 12px 20px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; flex: 2; }
+    .save-btn:disabled { background: #4F6B5C; }
+    .profile-section { background: #FCFBEC; border: 1px solid #D5D2AE; border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; }
+    .profile-section .ps-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #105666; margin-bottom: 8px; }
+    .profile-section .ps-line { font-size: 13px; color: #0A3323; padding: 2px 0; }
+    .profile-section .ps-line span { color: #105666; }
     .vet-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-left: 6px; }
-    .vt-vetted { background: #c2edca; color: #1f3a25; }
+    .vt-vetted { background: #C5D6A3; color: #0A3323; }
     .vt-pending { background: #fdf3d7; color: #7a5f1f; }
     .vt-declined { background: #fde2e2; color: #8a1f1f; }
-    .footer-note { text-align: center; font-size: 12px; color: #8a908a; margin-top: 32px; }
+    .footer-note { text-align: center; font-size: 12px; color: #4F6B5C; margin-top: 32px; }
     @media (max-width: 600px) { .two-col, .vax-add-row { grid-template-columns: 1fr; } }
+
+    /* ----- NEW LOOK (Dec 2026): matches the homepage ----- */
+    body { font-family: Karla, system-ui, sans-serif; }
+    .topbar { background: #F7F4D5; color: #0A3323; padding: 18px 24px; border-bottom: 1px solid #D5D2AE; }
+    .topbar .brand { color: #0A3323; font-size: 26px; }
+    .topbar .back { color: #105666; font-size: 15px; font-weight: 700; }
+    .home-btn, .signout-btn { border: 2px solid #0A3323; color: #0A3323; font-size: 14px; padding: 8px 16px; }
+    .section-title, .vax-title, .matches-label, .ps-title { letter-spacing: 0.12em; }
+    input:focus, select:focus, textarea:focus { border-color: #105666; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #105666; outline-offset: 3px; }
+    .hills-foot { display: block; width: 100%; height: clamp(60px, 9vw, 130px); }
   </style>
 </head>
 <body>
@@ -129,7 +140,7 @@
 
   <div class="wrap">
     <h1 style="font-size: 28px; margin-bottom: 4px;">Shelter &amp; Rescue Dashboard</h1>
-    <p style="font-size: 14px; color: #6a706a; margin-bottom: 24px;">Matching engine v0.3 · vetted fosters only</p>
+    <p style="font-size: 14px; color: #105666; margin-bottom: 24px;">Matching engine v0.3 · vetted fosters only</p>
 
     <div class="stats" id="stats"></div>
 
@@ -399,7 +410,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
       const dogVax = vaxData.filter(v => v.dog_id === dogId);
       if (!dogVax.length) return '';
       return `<div class="vax"><div class="vax-title">Vaccinations</div>
-        ${dogVax.map(v => { const s = vaxStatus(v.expires); return `<div class="vax-row"><span style="font-weight:600;">${v.name}</span><span style="color:#6a706a;">${v.expires || '—'} · <span class="${s.cls}">${s.label}</span></span></div>`; }).join('')}
+        ${dogVax.map(v => { const s = vaxStatus(v.expires); return `<div class="vax-row"><span style="font-weight:600;">${v.name}</span><span style="color:#105666;">${v.expires || '—'} · <span class="${s.cls}">${s.label}</span></span></div>`; }).join('')}
       </div>`;
     }
 
@@ -420,7 +431,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
 
       document.getElementById('profile-content').innerHTML = `
         <h2 style="margin-bottom:4px;">${f.name || 'Unnamed'} ${vetTag}</h2>
-        <p style="font-size:13px; color:#6a706a; margin-bottom:16px;">
+        <p style="font-size:13px; color:#105666; margin-bottom:16px;">
           ${shelter ? 'Signed up with ' + shelter.name : 'No rescue selected'}
           ${f.vetted_by ? ' · reviewed by ' + f.vetted_by + (f.vetted_at ? ' on ' + f.vetted_at.slice(0,10) : '') : ''}
         </p>
@@ -568,7 +579,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
                 <div class="pending-info">
                   ${shelter ? '<strong>' + shelter.name + '</strong> · ' : ''}${f.city || '?'}, ${f.state || '?'} · ${f.housing || '?'}<br>
                   Kids: ${f.kids || '?'} · Dogs: ${f.has_dogs || '?'} · Cats: ${f.has_cats || '?'} · Allergies: ${f.allergies ? 'YES' : 'no'}<br>
-                  <span style="color:#8a908a;">Click name for full profile</span>
+                  <span style="color:#4F6B5C;">Click name for full profile</span>
                 </div>
               </div>
               <div style="display:flex; gap:8px;">
@@ -654,7 +665,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
             <div>
               <span class="aname">${dog.name}</span>
 <span class="adetail"> · ${dog.size || '?'} · ${dog.gender || '?'} · age ${dog.age ?? '?'}${f ? ` · adopted via <span class="foster-link" onclick="openProfile('${f.id}')">${f.name}</span>` : ''}</span>            </div>
-            <span class="badge lc-finished" style="background:#2a2e2a; color:#faf8f2;">Adopted 🎉</span>
+            <span class="badge lc-finished" style="background:#0A3323; color:#F7F4D5;">Adopted 🎉</span>
           </div>`;
         }).join('');
     }
@@ -759,5 +770,13 @@ async function setDogStatus(dogId, status, confirmMsg) {
   
     loadAll();
   </script>
+  <!-- HILLS (decoration, same as homepage) -->
+  <svg class="hills-foot" aria-hidden="true" viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path d="M0,75 C120,40 260,35 400,70 C520,98 640,95 760,70 C900,40 1060,45 1180,75 C1280,98 1380,85 1440,65 L1440,150 L0,150 Z" fill="#BFD1C4"></path>
+    <path d="M0,105 C140,100 260,60 420,62 C580,64 660,112 800,112 C960,112 1040,58 1200,56 C1320,55 1400,80 1440,92 L1440,150 L0,150 Z" fill="#6E9A88"></path>
+    <path d="M0,90 C100,78 200,84 300,104 C420,128 520,128 640,104 C760,82 880,84 1000,106 C1120,128 1240,120 1320,100 C1380,86 1420,88 1440,92 L1440,150 L0,150 Z" fill="#839958"></path>
+    <path d="M0,128 C160,96 320,94 480,120 C620,142 760,140 900,116 C1060,90 1240,96 1440,128 L1440,150 L0,150 Z" fill="#2F5D3A"></path>
+    <path d="M0,150 C120,128 300,118 460,132 C640,148 760,146 940,130 C1120,114 1300,124 1440,146 L1440,150 L0,150 Z" fill="#0A3323"></path>
+  </svg>
 </body>
 </html>

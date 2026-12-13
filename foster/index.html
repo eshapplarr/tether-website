@@ -8,63 +8,74 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #faf8f2; color: #2a2e2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    body { background: #F7F4D5; color: #0A3323; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
     h1, h2, h3 { font-family: "Fraunces", serif; }
-    .topbar { background: #2a2e2a; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .topbar .brand { font-family: "Fraunces", serif; font-weight: 700; font-size: 20px; color: #faf8f2; text-decoration: none; }
-    .topbar .back { font-size: 13px; color: #c2edca; text-decoration: none; }
+    .topbar { background: #0A3323; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .topbar .brand { font-family: "Fraunces", serif; font-weight: 700; font-size: 20px; color: #F7F4D5; text-decoration: none; }
+    .topbar .back { font-size: 13px; color: #C5D6A3; text-decoration: none; }
     .topbar .back:hover { text-decoration: underline; }
     .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
     .page-header { margin-bottom: 36px; }
     .page-header h1 { font-size: 36px; font-weight: 700; margin-bottom: 10px; }
-    .page-header p { font-size: 16px; color: #4a504a; }
-    .section { background: #fff; border: 1px solid #e8e4d8; border-radius: 16px; padding: 24px; margin-bottom: 16px; }
-    .section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6a706a; margin-bottom: 18px; }
+    .page-header p { font-size: 16px; color: #2C4A3B; }
+    .section { background: #FCFBEC; border: 1px solid #D5D2AE; border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+    .section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #105666; margin-bottom: 18px; }
     .field { margin-bottom: 16px; }
     .field:last-child { margin-bottom: 0; }
-    .field label { display: block; font-size: 13px; font-weight: 600; color: #2a2e2a; margin-bottom: 6px; }
-    .field .hint { font-size: 12px; color: #6a706a; margin-bottom: 6px; display: block; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #0A3323; margin-bottom: 6px; }
+    .field .hint { font-size: 12px; color: #105666; margin-bottom: 6px; display: block; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     input[type="text"], input[type="email"], input[type="tel"], select, textarea {
-      width: 100%; padding: 10px 14px; border: 1px solid #d8d4c8; border-radius: 10px;
-      font-size: 14px; font-family: inherit; background: #faf8f2; color: #2a2e2a; appearance: none;
+      width: 100%; padding: 10px 14px; border: 1px solid #C9C6A0; border-radius: 10px;
+      font-size: 14px; font-family: inherit; background: #F7F4D5; color: #0A3323; appearance: none;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: #c2edca; box-shadow: 0 0 0 3px rgba(194,237,202,0.3); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #C5D6A3; box-shadow: 0 0 0 3px rgba(16,86,102,0.25); }
     textarea { resize: vertical; min-height: 80px; }
     .slider-wrap { margin-top: 4px; }
-    input[type="range"] { width: 100%; accent-color: #1f7a36; }
-    .slider-labels { display: flex; justify-content: space-between; font-size: 11px; color: #6a706a; margin-top: 4px; }
-    .slider-val { display: inline-block; background: #c2edca; color: #1f3a25; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; margin-left: 8px; }
+    input[type="range"] { width: 100%; accent-color: #105666; }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 11px; color: #105666; margin-top: 4px; }
+    .slider-val { display: inline-block; background: #C5D6A3; color: #0A3323; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; margin-left: 8px; }
     .pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill-option input[type="radio"], .pill-option input[type="checkbox"] { display: none; }
     .pill-option label {
-      display: inline-block; padding: 7px 16px; border: 1px solid #d8d4c8; border-radius: 999px;
-      font-size: 13px; font-weight: 600; cursor: pointer; color: #4a504a; transition: all 0.15s;
+      display: inline-block; padding: 7px 16px; border: 1px solid #C9C6A0; border-radius: 999px;
+      font-size: 13px; font-weight: 600; cursor: pointer; color: #2C4A3B; transition: all 0.15s;
     }
-    .pill-option input:checked + label { background: #c2edca; color: #1f3a25; border-color: #c2edca; }
+    .pill-option input:checked + label { background: #C5D6A3; color: #0A3323; border-color: #C5D6A3; }
     .check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
-    .check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: #1f7a36; flex-shrink: 0; }
-    .upload-zone { border: 1.5px dashed #c2edca; border-radius: 12px; padding: 24px; text-align: center; background: #f3faf4; }
-    .upload-zone p { font-size: 13px; color: #4a504a; margin-bottom: 10px; }
-    .upload-zone .upload-note { font-size: 11px; color: #6a706a; margin-top: 8px; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: #105666; flex-shrink: 0; }
+    .upload-zone { border: 1.5px dashed #C5D6A3; border-radius: 12px; padding: 24px; text-align: center; background: #F0EDCB; }
+    .upload-zone p { font-size: 13px; color: #2C4A3B; margin-bottom: 10px; }
+    .upload-zone .upload-note { font-size: 11px; color: #105666; margin-top: 8px; }
     .submit-btn {
-      width: 100%; background: #2a2e2a; color: #faf8f2; font-size: 16px; font-weight: 600;
+      width: 100%; background: #0A3323; color: #F7F4D5; font-size: 16px; font-weight: 600;
       font-family: inherit; padding: 16px; border: none; border-radius: 999px; cursor: pointer; margin-top: 8px;
     }
-    .submit-btn:hover { background: #1a1d1a; }
-    .submit-btn:disabled { background: #8a908a; cursor: wait; }
+    .submit-btn:hover { background: #105666; }
+    .submit-btn:disabled { background: #4F6B5C; cursor: wait; }
     .error-msg { display: none; background: #fde2e2; color: #8a1f1f; border-radius: 10px; padding: 12px 16px; font-size: 14px; margin-top: 12px; }
     .success { display: none; text-align: center; padding: 48px 24px; }
     .success .check { font-size: 48px; margin-bottom: 16px; }
     .success h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
-    .success p { font-size: 16px; color: #4a504a; max-width: 400px; margin: 0 auto 8px; }
-    .privacy-line { font-size: 12px; color: #8a908a; text-align: center; margin-top: 14px; }
-    .privacy-line a { color: #1f7a36; }
+    .success p { font-size: 16px; color: #2C4A3B; max-width: 400px; margin: 0 auto 8px; }
+    .privacy-line { font-size: 12px; color: #4F6B5C; text-align: center; margin-top: 14px; }
+    .privacy-line a { color: #105666; }
     #landlord-field { display: none; }
     @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } .page-header h1 { font-size: 28px; } }
+
+    /* ----- NEW LOOK (Dec 2026): matches the homepage ----- */
+    body { font-family: Karla, system-ui, sans-serif; }
+    .topbar { background: #F7F4D5; color: #0A3323; padding: 18px 24px; border-bottom: 1px solid #D5D2AE; }
+    .topbar .brand { color: #0A3323; font-size: 26px; }
+    .topbar .back { color: #105666; font-size: 15px; font-weight: 700; }
+    .home-btn, .signout-btn { border: 2px solid #0A3323; color: #0A3323; font-size: 14px; padding: 8px 16px; }
+    .section-title, .vax-title, .matches-label, .ps-title { letter-spacing: 0.12em; }
+    input:focus, select:focus, textarea:focus { border-color: #105666; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #105666; outline-offset: 3px; }
+    .hills-foot { display: block; width: 100%; height: clamp(60px, 9vw, 130px); }
   </style>
 </head>
 <body>
@@ -207,7 +218,7 @@
             </div>
           </div>
         </div>
-        <div class="field"><label>Have you ever rehomed a dog before? <span style="font-weight:400; color:#6a706a;">(If yes, briefly tell us why)</span></label>
+        <div class="field"><label>Have you ever rehomed a dog before? <span style="font-weight:400; color:#105666;">(If yes, briefly tell us why)</span></label>
           <input type="text" id="f-rehomed" placeholder="No / Yes — briefly why">
         </div>
       </div>
@@ -252,7 +263,7 @@
 
       <!-- SECTION F -->
       <div class="section">
-        <div class="section-title">Your preferences <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:12px; color:#8a908a;">— soft, not dealbreakers</span></div>
+        <div class="section-title">Your preferences <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:12px; color:#4F6B5C;">— soft, not dealbreakers</span></div>
         <div class="two-col">
           <div class="field"><label>Preferred size</label>
             <select id="f-size"><option>No preference</option><option>Small</option><option>Medium</option><option>Large</option></select></div>
@@ -281,7 +292,7 @@
             <input type="text" id="f-travel" placeholder="Family, neighbor, boarding..."></div>
         </div>
         <div class="two-col">
-          <div class="field"><label>Your current or most recent vet <span style="font-weight:400; color:#6a706a;">(optional)</span></label>
+          <div class="field"><label>Your current or most recent vet <span style="font-weight:400; color:#105666;">(optional)</span></label>
             <input type="text" id="f-vet" placeholder="Clinic name"></div>
           <div class="field"><label>Willing to provide food at your own cost?</label>
             <div class="pills">
@@ -290,13 +301,13 @@
             </div>
           </div>
         </div>
-        <div class="field"><label>Anything a shelter should know? <span style="font-weight:400; color:#6a706a;">(optional)</span></label>
+        <div class="field"><label>Anything a shelter should know? <span style="font-weight:400; color:#105666;">(optional)</span></label>
           <textarea id="f-notes" placeholder="Schedule quirks, deal-breakers, upcoming travel..."></textarea>
         </div>
         <div class="field">
           <div class="upload-zone">
-            <p>📷 Home visit, photos, or videos of your space <span style="color:#8a908a;">(optional)</span></p>
-            <p style="font-size:12px; color:#6a706a;">A few photos help shelters picture where the dog will live.</p>
+            <p>📷 Home visit, photos, or videos of your space <span style="color:#4F6B5C;">(optional)</span></p>
+            <p style="font-size:12px; color:#105666;">A few photos help shelters picture where the dog will live.</p>
             <p class="upload-note">Reviewed by a shelter coordinator, not analyzed by AI. Photo upload coming soon — a coordinator may ask directly for now.</p>
           </div>
         </div>
@@ -412,5 +423,13 @@
     });
   </script>
 
+  <!-- HILLS (decoration, same as homepage) -->
+  <svg class="hills-foot" aria-hidden="true" viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path d="M0,75 C120,40 260,35 400,70 C520,98 640,95 760,70 C900,40 1060,45 1180,75 C1280,98 1380,85 1440,65 L1440,150 L0,150 Z" fill="#BFD1C4"></path>
+    <path d="M0,105 C140,100 260,60 420,62 C580,64 660,112 800,112 C960,112 1040,58 1200,56 C1320,55 1400,80 1440,92 L1440,150 L0,150 Z" fill="#6E9A88"></path>
+    <path d="M0,90 C100,78 200,84 300,104 C420,128 520,128 640,104 C760,82 880,84 1000,106 C1120,128 1240,120 1320,100 C1380,86 1420,88 1440,92 L1440,150 L0,150 Z" fill="#839958"></path>
+    <path d="M0,128 C160,96 320,94 480,120 C620,142 760,140 900,116 C1060,90 1240,96 1440,128 L1440,150 L0,150 Z" fill="#2F5D3A"></path>
+    <path d="M0,150 C120,128 300,118 460,132 C640,148 760,146 940,130 C1120,114 1300,124 1440,146 L1440,150 L0,150 Z" fill="#0A3323"></path>
+  </svg>
 </body>
 </html>

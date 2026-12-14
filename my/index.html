@@ -157,6 +157,17 @@
           <div class="mini-stat"><div class="num">${me.vet_status === 'vetted' ? '✓' : '…'}</div><div class="label">${me.vet_status === 'vetted' ? 'Vetted' : 'Review pending'}</div></div>
         </div>
 
+        <div class="section-head">Your availability</div>
+        <div class="profile-box">
+          <label for="my-avail" style="display:block; font-size:14px; font-weight:700; margin-bottom:8px;">Can you take a foster dog right now?</label>
+          <select id="my-avail" onchange="setMyAvailability(this.value)" style="width:100%; max-width:320px; min-height:44px; padding:0 12px; border:1px solid #C9C6A0; border-radius:10px; background:#F7F4D5; color:#0A3323; font-family:inherit; font-size:15px;">
+            <option value="available" ${(me.availability || 'available') === 'available' ? 'selected' : ''}>Yes, I'm available</option>
+            <option value="on_break" ${me.availability === 'on_break' ? 'selected' : ''}>Not right now, I'm on a break</option>
+            <option value="at_capacity" ${me.availability === 'at_capacity' ? 'selected' : ''}>No, my home is full</option>
+          </select>
+          <div class="p-note" id="my-avail-note" role="status">Rescues only see you as a match while this says you're available. Change it any time.</div>
+        </div>
+
         <div class="section-head">Current foster</div>
         ${current.length === 0
           ? `<div class="empty-state">No dog in your care right now. When a rescue places one with you, they'll appear here.</div>`
@@ -205,6 +216,12 @@
           <div class="p-note">Need to update something? Email hello.tether.dog@gmail.com — profile editing is coming soon.</div>
         </div>
       `;
+    }
+    async function setMyAvailability(value) {
+      const note = document.getElementById('my-avail-note');
+      note.textContent = 'Saving...';
+      const { error } = await db.rpc('set_my_availability', { new_status: value });
+      note.textContent = error ? 'Could not save: ' + error.message + '. Email hello.tether.dog@gmail.com and we will update it for you.' : 'Saved. Thank you for keeping this up to date.';
     }
     load();
   </script>

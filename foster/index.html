@@ -280,6 +280,12 @@
             <label for="f-emergency">I'm open to emergency placements — short notice, 1–7 days.</label>
           </div>
         </div>
+        <div class="field" style="margin-top:4px;">
+          <div class="check-row">
+            <input type="checkbox" id="f-openunknown">
+            <label for="f-openunknown">I'm open to a dog whose history isn't known yet. The rescue will tell you everything they do know.</label>
+          </div>
+        </div>
       </div>
 
       <!-- SECTION G -->
@@ -401,6 +407,7 @@
         age_pref: val('f-age'),
         special_needs: val('f-special'),
         emergency: checked('f-emergency'),
+        open_unknown: checked('f-openunknown'),
         day_night_plan: val('f-daynight'),
         travel_plan: val('f-travel'),
         vet_contact: val('f-vet'),

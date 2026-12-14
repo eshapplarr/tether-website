@@ -200,6 +200,13 @@
     .map-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid #D5D2AE; font-size: 14px; }
     .map-row select { width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid #C9C6A0; border-radius: 10px; background: #FCFBEC; color: #0A3323; font-family: inherit; font-size: 14px; }
     .import-summary { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #ECE8C2; font-size: 14px; line-height: 1.6; }
+    .chip.unk { border-style: dashed; border-color: #8a6d1f; color: #7a5f1f; }
+    .unk-pill { padding: 3px 10px; border-radius: 999px; background: #fdf3d7; color: #7a5f1f; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .unk-note { margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: #fdf3d7; color: #7a5f1f; font-size: 13px; line-height: 1.5; }
+    .group-label { margin: 12px 0 8px; font-size: 13px; font-weight: 700; color: #0A3323; }
+    .tri-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .tri-row label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .tri-row select { width: 100%; padding: 9px 12px; border: 1px solid #C9C6A0; border-radius: 10px; font-size: 14px; font-family: inherit; background: #FCFBEC; }
   </style>
 </head>
 <body>
@@ -303,11 +310,11 @@
         <div class="field"><label>Energy (1–5)</label><input type="number" id="d-energy" min="1" max="5" value="3"></div>
         <div class="field"><label>Ok alone (hours)</label><input type="number" id="d-alone" min="0" max="12" value="4"></div>
       </div>
-      <div class="field"><label>Good with</label>
-        <div class="check-line">
-          <label><input type="checkbox" id="d-kids"> Kids</label>
-          <label><input type="checkbox" id="d-cats"> Cats</label>
-          <label><input type="checkbox" id="d-dogs"> Dogs</label>
+      <div class="field"><label>Is this dog safe with...</label>
+        <div class="tri-row">
+          <div><label for="d-kids">Young kids</label><select id="d-kids"><option value="unknown">Not known yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+          <div><label for="d-cats">Cats</label><select id="d-cats"><option value="unknown">Not known yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+          <div><label for="d-dogs">Other dogs</label><select id="d-dogs"><option value="unknown">Not known yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
         </div>
       </div>
       <div class="two-col">
@@ -399,6 +406,7 @@
           <label><input type="checkbox" id="fe-behavioral"> Behavioral exp</label>
           <label><input type="checkbox" id="fe-emergency"> Emergency placements</label>
           <label><input type="checkbox" id="fe-foodcost"> Provides food</label>
+          <label><input type="checkbox" id="fe-openunknown"> Open to unknown-history dogs</label>
         </div>
       </div>
       <div class="field"><label>Household</label>
@@ -439,9 +447,9 @@ let dogsData = [], fostersData = [], vaxData = [], matchesData = [], sheltersDat
       const kidsPresent = (f.kids && f.kids !== 'No kids' && f.kids !== 'Teens only') || f.visitor_kids;
       const dogsPresent = (f.has_dogs && f.has_dogs !== 'None') || f.visitor_dogs;
       const catsPresent = (f.has_cats && f.has_cats !== 'None') || f.visitor_cats;
-      if (!dog.ok_kids && kidsPresent) return "kids";
-      if (!dog.ok_cats && catsPresent) return "cats";
-      if (!dog.ok_dogs && dogsPresent) return "dogs";
+      if (dog.ok_kids !== true && kidsPresent) return dog.ok_kids === false ? "kids" : "kids_unknown";
+      if (dog.ok_cats !== true && catsPresent) return dog.ok_cats === false ? "cats" : "cats_unknown";
+      if (dog.ok_dogs !== true && dogsPresent) return dog.ok_dogs === false ? "dogs" : "dogs_unknown";
       if (f.allergies) return "allergies";
       if (f.landlord_ok === 'No') return "landlord";
       return null;
@@ -630,6 +638,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
       document.getElementById('fe-behavioral').checked = !!f.behavioral_exp;
       document.getElementById('fe-emergency').checked = !!f.emergency;
       document.getElementById('fe-foodcost').checked = !!f.food_cost_ok;
+      document.getElementById('fe-openunknown').checked = !!f.open_unknown;
       document.getElementById('fedit-title').textContent = 'Edit ' + (f.name || 'foster');
       closeProfile();
       document.getElementById('fedit-bg').style.display = 'flex';
@@ -667,6 +676,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
         behavioral_exp: document.getElementById('fe-behavioral').checked,
         emergency: document.getElementById('fe-emergency').checked,
         food_cost_ok: document.getElementById('fe-foodcost').checked,
+        open_unknown: document.getElementById('fe-openunknown').checked,
         updated_by: session?.user?.email || 'unknown',
         updated_at: new Date().toISOString()
       }).eq('id', editingFosterId);
@@ -690,7 +700,13 @@ async function setDogStatus(dogId, status, confirmMsg) {
       const d = dogsData.find(x => x.id === id);
       setDogStatus(id, 'adopted', 'Mark ' + (d ? d.name : 'this dog') + ' as adopted? 🎉');
     }
-    const RULED_LABEL = { kids: 'young kids in the home', cats: 'has cats', dogs: 'has other dogs', allergies: 'household allergies', landlord: 'landlord said no' };
+    const RULED_LABEL = { kids: 'young kids in the home', cats: 'has cats', dogs: 'has other dogs', allergies: 'household allergies', landlord: 'landlord said no',
+      kids_unknown: 'has kids, and not yet known if this dog is safe with kids', cats_unknown: 'has cats, and not yet known if this dog is safe with cats', dogs_unknown: 'has dogs, and not yet known if this dog is safe with dogs' };
+    // ---------- NOT KNOWN YET ----------
+    // A dog's kids / cats / dogs answer is yes (true), no (false) or not known yet (empty).
+    function triVal(v) { return v === true ? 'yes' : v === false ? 'no' : 'unknown'; }
+    function triRead(id) { const v = document.getElementById(id).value; return v === 'yes' ? true : v === 'no' ? false : null; }
+    function hasUnknown(dog) { return dog.ok_kids == null || dog.ok_cats == null || dog.ok_dogs == null; }
     // ---------- FOSTER AVAILABILITY ----------
     const AVAIL_LABEL = { available: 'Available', on_break: 'On a break', at_capacity: 'At capacity' };
     function availOf(f) { return AVAIL_LABEL[f.availability] ? f.availability : 'available'; }
@@ -762,6 +778,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
             <span class="tsub">${esc(dogSub(dog))}</span>
             <span class="tfoot">
               ${dog.urgency ? '<span class="urgent-pill">Urgent</span>' : ''}
+              ${hasUnknown(dog) ? '<span class="unk-pill">Not fully assessed</span>' : ''}
               <span>${fits} foster${fits === 1 ? '' : 's'} fit${fits === 1 ? 's' : ''}</span>
               ${wait == null ? '' : `<span>waiting ${wait} day${wait === 1 ? '' : 's'}</span>`}
             </span>
@@ -779,9 +796,9 @@ async function setDogStatus(dogId, status, confirmMsg) {
       if (cur) {
         const wait = daysWaiting(cur);
         const chips = [
-          cur.ok_kids ? ['Fine with kids', ''] : ['No young kids', 'no'],
-          cur.ok_cats ? ['Fine with cats', ''] : ['No cats', 'no'],
-          cur.ok_dogs ? ['Fine with dogs', ''] : ['No other dogs', 'no'],
+          cur.ok_kids === true ? ['Fine with kids', ''] : cur.ok_kids === false ? ['No young kids', 'no'] : ['Kids: not known yet', 'unk'],
+          cur.ok_cats === true ? ['Fine with cats', ''] : cur.ok_cats === false ? ['No cats', 'no'] : ['Cats: not known yet', 'unk'],
+          cur.ok_dogs === true ? ['Fine with dogs', ''] : cur.ok_dogs === false ? ['No other dogs', 'no'] : ['Dogs: not known yet', 'unk'],
           ['Energy ' + (cur.energy ?? '?') + '/5', ''],
           ['OK alone ' + (cur.alone_tolerance ?? '?') + 'h', ''],
           ['Needs ' + (cur.exp_needed || '?') + ' foster', '']
@@ -803,14 +820,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
           </div>
           <div class="detail-actions"><button class="action-btn" onclick="openEditModal('${cur.id}')">Edit ${esc(cur.name)}</button></div>`;
 
-        const list = matchesFor(cur);
-        const ruled = ruledOutFor(cur);
-        const away = unavailableFor(cur);
-        document.getElementById('dog-matches').innerHTML = `
-          <div class="panel-label">Best fosters for ${esc(cur.name)}</div>
-          ${list.length === 0
-            ? `<div class="quiet">No vetted fosters score above ${cur.urgency ? 60 : 75} for ${esc(cur.name)} yet.</div>`
-            : list.map(m => {
+        const matchCard = m => {
               const saved = matchesData.find(x => x.dog_id === cur.id && x.foster_id === m.foster.id);
               const st = saved ? saved.status : 'matched';
               const cls = { matched: 'lc-matched', contacted: 'lc-contacted', placed: 'lc-placed', finished: 'lc-finished' }[st];
@@ -824,7 +834,19 @@ async function setDogStatus(dogId, status, confirmMsg) {
                 <div class="mdetail">${esc(m.foster.city || '?')}, ${esc(m.foster.state || '?')} · ${esc(m.foster.housing || '?')} · ${esc(m.foster.training || '?')} · away ${esc(m.foster.alone_hours || '?')}h/day ${m.boosted ? '<span class="boost-tag">+5 emergency</span>' : ''}</div>
                 <button class="lifecycle ${cls}" onclick="advanceMatch('${cur.id}','${m.foster.id}','${st}')">${st[0].toUpperCase() + st.slice(1)}</button>
               </div>`;
-            }).join('')}
+            };
+        const list = matchesFor(cur);
+        const ruled = ruledOutFor(cur);
+        const away = unavailableFor(cur);
+        document.getElementById('dog-matches').innerHTML = `
+          <div class="panel-label">Best fosters for ${esc(cur.name)}</div>
+          ${hasUnknown(cur) ? `<p class="unk-note">Some things about ${esc(cur.name)} are not known yet. Homes with kids, cats or dogs stay ruled out until that is marked safe, whatever the score or urgency.</p>` : ''}
+          ${list.length === 0
+            ? `<div class="quiet">No vetted fosters score above ${cur.urgency ? 60 : 75} for ${esc(cur.name)} yet.</div>`
+            : (hasUnknown(cur)
+                ? [['Open to a dog with unknown history', list.filter(m => m.foster.open_unknown)], ['Fit, but have not said yes to unknown history', list.filter(m => !m.foster.open_unknown)]]
+                : [['', list]]
+              ).filter(g => g[1].length).map(g => (g[0] ? `<div class="group-label">${g[0]}</div>` : '') + g[1].map(matchCard).join('')).join('')}
           <div class="panel-label gap">Ruled out</div>
           ${ruled.length === 0
             ? `<div class="quiet">No vetted foster is ruled out for ${esc(cur.name)}.</div>`
@@ -1002,7 +1024,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
       const i = parseInt(document.getElementById('map-' + key).value);
       return i >= 0 ? String(row[i] ?? '').trim() : '';
     }
-    const yes = v => /^(y|yes|true|1|ok|good|x)$/i.test(v);
+    const tri = v => /^(y|yes|true|1|ok|good|x)$/i.test(v) ? true : /^(n|no|false|0|bad)$/i.test(v) ? false : null;
     function clampInt(v, lo, hi, fallback) { const n = parseInt(v); return isNaN(n) ? fallback : Math.min(hi, Math.max(lo, n)); }
     function rowToDog(row) {
       const v = k => importValue(row, k);
@@ -1020,7 +1042,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
         size: size,
         energy: clampInt(v('energy'), 1, 5, 3),
         alone_tolerance: clampInt(v('alone_tolerance'), 0, 12, 4),
-        ok_kids: yes(v('ok_kids')), ok_cats: yes(v('ok_cats')), ok_dogs: yes(v('ok_dogs')),
+        ok_kids: tri(v('ok_kids')), ok_cats: tri(v('ok_cats')), ok_dogs: tri(v('ok_dogs')),
         exp_needed: /first|begin|any|none/i.test(ex) ? 'first-time' : /exper|adv/i.test(ex) ? 'experienced' : 'some',
         urgency: /med/i.test(ur) ? 'medical' : /kennel|stress/i.test(ur) ? 'kennel stress' : /capac|urgent|yes|high/i.test(ur) ? 'capacity' : null,
         bio: v('bio') || null
@@ -1047,7 +1069,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
           + (p.dupes.length ? ` ${p.dupes.length} skipped because a dog with that name is already here (${esc(p.dupes.slice(0, 5).join(', '))}${p.dupes.length > 5 ? ', ...' : ''}).` : '')
           + (p.noName ? ` ${p.noName} skipped for having no name.` : '')
           + (tooMany ? ' That is more than 200 at once, so please split the file.' : '')
-          + '<br>Anything not in your sheet gets a middle setting you can edit afterwards. A blank "good with" column counts as no, so no dog is matched to a home it has not been cleared for.';
+          + '<br>Anything not in your sheet gets a middle setting you can edit afterwards. A blank "good with" column is saved as "not known yet", and that dog is not matched to a home with kids, cats or dogs until someone marks it safe.';
       document.getElementById('import-go').disabled = !hasName || p.add.length === 0 || tooMany;
       document.getElementById('import-go').textContent = p.add.length ? 'Import ' + p.add.length + ' dog' + (p.add.length === 1 ? '' : 's') : 'Import';
     }
@@ -1070,6 +1092,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
       document.getElementById('d-alone').value = 4;
       document.getElementById('d-exp').value = 'some';
       document.getElementById('d-urgency').value = '';
+      ['d-kids', 'd-cats', 'd-dogs'].forEach(id => document.getElementById(id).value = 'unknown');
       document.getElementById('vax-rows').innerHTML = '';
     }
     function openModal() {
@@ -1092,9 +1115,9 @@ async function setDogStatus(dogId, status, confirmMsg) {
       document.getElementById('d-size').value = dog.size || 'medium';
       document.getElementById('d-energy').value = dog.energy ?? 3;
       document.getElementById('d-alone').value = dog.alone_tolerance ?? 4;
-      document.getElementById('d-kids').checked = !!dog.ok_kids;
-      document.getElementById('d-cats').checked = !!dog.ok_cats;
-      document.getElementById('d-dogs').checked = !!dog.ok_dogs;
+      document.getElementById('d-kids').value = triVal(dog.ok_kids);
+      document.getElementById('d-cats').value = triVal(dog.ok_cats);
+      document.getElementById('d-dogs').value = triVal(dog.ok_dogs);
       document.getElementById('d-exp').value = dog.exp_needed || 'some';
       document.getElementById('d-urgency').value = dog.urgency || '';
       document.getElementById('d-bio').value = dog.bio || '';
@@ -1127,9 +1150,9 @@ async function setDogStatus(dogId, status, confirmMsg) {
         size: document.getElementById('d-size').value,
         energy: parseInt(document.getElementById('d-energy').value) || 3,
         alone_tolerance: parseInt(document.getElementById('d-alone').value) || 4,
-        ok_kids: document.getElementById('d-kids').checked,
-        ok_cats: document.getElementById('d-cats').checked,
-        ok_dogs: document.getElementById('d-dogs').checked,
+        ok_kids: triRead('d-kids'),
+        ok_cats: triRead('d-cats'),
+        ok_dogs: triRead('d-dogs'),
         exp_needed: document.getElementById('d-exp').value,
         urgency: document.getElementById('d-urgency').value || null,
         bio: document.getElementById('d-bio').value.trim() || null

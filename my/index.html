@@ -93,6 +93,9 @@
 
   <script>
     const TODAY = new Date();
+    // Makes text from the database safe to put on the page.
+    function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function safeCopy(o) { const c = {}; for (const k in o) c[k] = typeof o[k] === 'string' ? esc(o[k]) : o[k]; return c; }
 
     function vaxStatus(expires) {
       if (!expires) return { cls: "vax-ok", label: "no expiry set" };
@@ -108,14 +111,15 @@
       const email = session.user.email;
 
       // find my foster record by email
-      const { data: me } = await db.from('fosters').select('*').eq('email', email).maybeSingle();
+      const { data: meRaw } = await db.from('fosters').select('*').eq('email', email).maybeSingle();
+      const me = meRaw ? safeCopy(meRaw) : null;
       const content = document.getElementById('content');
 
       if (!me) {
         content.innerHTML = `
           <div class="hello"><h1>Hi there 👋</h1></div>
           <div class="notfound">
-            We couldn't find a foster profile linked to <strong>${email}</strong>.<br><br>
+            We couldn't find a foster profile linked to <strong>${esc(email)}</strong>.<br><br>
             If you've signed up as a foster with a different email, or haven't signed up yet,
             head to the <a href="/foster" style="color:#7a5f1f; font-weight:600;">foster signup</a> —
             or contact <strong>hello.tether.dog@gmail.com</strong> and we'll sort it out.
@@ -132,8 +136,8 @@
           db.from('dogs').select('*').in('id', dogIds),
           db.from('vaccinations').select('*').in('dog_id', dogIds)
         ]);
-        dogs = dogsRes.data || [];
-        vax = vaxRes.data || [];
+        dogs = (dogsRes.data || []).map(safeCopy);
+        vax = (vaxRes.data || []).map(safeCopy);
       }
 
       const current = (myMatches || []).filter(m => m.status === 'placed')

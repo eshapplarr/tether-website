@@ -695,20 +695,22 @@ async function setDogStatus(dogId, status, confirmMsg) {
       const dogVax = vaxData.filter(v => v.dog_id === dogId);
       if (!dogVax.length) return '';
       return `<div class="vax"><div class="vax-title">Vaccinations</div>
-        ${dogVax.map(v => { const s = vaxStatus(v.expires); return `<div class="vax-row"><span style="font-weight:600;">${v.name}</span><span style="color:#105666;">${v.expires || '—'} · <span class="${s.cls}">${s.label}</span></span></div>`; }).join('')}
+        ${dogVax.map(v => { const s = vaxStatus(v.expires); return `<div class="vax-row"><span style="font-weight:600;">${esc(v.name)}</span><span style="color:#105666;">${esc(v.expires || '—')} · <span class="${s.cls}">${s.label}</span></span></div>`; }).join('')}
       </div>`;
     }
 
     // ---------- FOSTER PROFILE PANEL (Piece 3) ----------
     function openProfile(fosterId) {
-      const f = fostersData.find(x => x.id === fosterId);
-      if (!f) return;
-      const shelter = sheltersData.find(s => s.id === f.shelter_id);
+      const rawFoster = fostersData.find(x => x.id === fosterId);
+      if (!rawFoster) return;
+      const f = safeCopy(rawFoster);
+      const rawShelter = sheltersData.find(s => s.id === rawFoster.shelter_id);
+      const shelter = rawShelter ? safeCopy(rawShelter) : null;
       const history = matchesData
         .filter(m => m.foster_id === f.id)
         .map(m => {
           const dog = dogsData.find(d => d.id === m.dog_id);
-          return dog ? `<div class="ps-line">${dog.name} <span>· ${m.status}</span></div>` : '';
+          return dog ? `<div class="ps-line">${esc(dog.name)} <span>· ${esc(m.status)}</span></div>` : '';
         }).join('') || '<div class="ps-line"><span>No dog history yet.</span></div>';
       const vetTag = f.vet_status === 'vetted' ? '<span class="vet-tag vt-vetted">Vetted</span>'
         : f.vet_status === 'declined' ? '<span class="vet-tag vt-declined">Declined</span>'
@@ -838,6 +840,8 @@ async function setDogStatus(dogId, status, confirmMsg) {
     let activeTab = 'dogs';
     let selectedDogId = null;
     // Makes text from the database safe to put on the page.
+    // A copy of a database row with every text value made safe to put on the page.
+    function safeCopy(o) { const c = {}; for (const k in o) c[k] = typeof o[k] === 'string' ? esc(o[k]) : o[k]; return c; }
     function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function setTab(t) { activeTab = t; render(); }
     function selectDog(id) { selectedDogId = id; render(); }
@@ -850,7 +854,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
       setDogStatus(id, 'adopted', 'Mark ' + (d ? d.name : 'this dog') + ' as adopted? 🎉');
     }
     const RULED_LABEL = { kids: 'young kids in the home', cats: 'has cats', dogs: 'has other dogs', allergies: 'household allergies', landlord: 'landlord said no',
-      kids_unknown: 'has kids, and not yet known if this dog is safe with kids', cats_unknown: 'has cats, and not yet known if this dog is safe with cats', dogs_unknown: 'has dogs, and not yet known if this dog is safe with dogs' };
+      kids_unknown: 'has kids; safety with kids not known yet', cats_unknown: 'has cats; safety with cats not known yet', dogs_unknown: 'has dogs; safety with dogs not known yet' };
     // ---------- NOT KNOWN YET ----------
     // A dog's kids / cats / dogs answer is yes (true), no (false) or not known yet (empty).
     function triVal(v) { return v === true ? 'yes' : v === false ? 'no' : 'unknown'; }
@@ -981,7 +985,7 @@ async function setDogStatus(dogId, status, confirmMsg) {
                 </div>
                 <div class="bar" aria-hidden="true"><div style="width:${m.score}%"></div></div>
                 <div class="mdetail">${esc(m.foster.city || '?')}, ${esc(m.foster.state || '?')} · ${esc(m.foster.housing || '?')} · ${esc(m.foster.training || '?')} · away ${esc(m.foster.alone_hours || '?')}h/day ${m.boosted ? '<span class="boost-tag">+5 emergency</span>' : ''}</div>
-                <button class="lifecycle ${cls}" onclick="advanceMatch('${cur.id}','${m.foster.id}','${st}')">${st[0].toUpperCase() + st.slice(1)}</button>
+                <button class="lifecycle ${cls}" onclick="advanceMatch('${cur.id}','${m.foster.id}','${st}')" title="Press to move this match to the next step">${st[0].toUpperCase() + st.slice(1)} · press to update</button>
               </div>`;
             };
         const list = matchesFor(cur);

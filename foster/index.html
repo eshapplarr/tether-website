@@ -103,6 +103,7 @@
           <select id="f-shelter" required>
             <option value="">Loading rescues...</option>
           </select>
+          <span class="hint" id="no-rescue-note" style="display:none; margin-top:8px; font-size:14px;"></span>
         </div>
       </div>
       <div class="section">
@@ -344,10 +345,24 @@
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // Load verified shelters/rescues into the dropdown; support ?shelter= links
     (async () => {
-      const { data: shelters } = await db.from('shelters').select('id, name').eq('verified', true).order('name');
+      const { data: shelters, error: sheltersError } = await db.from('shelters').select('id, name').eq('verified', true).order('name');
       const sel = document.getElementById('f-shelter');
+      if (sheltersError || !shelters || shelters.length === 0) {
+        // Nothing to choose from: say why, and don't let the form be sent without a rescue.
+        const note = document.getElementById('no-rescue-note');
+        sel.innerHTML = '<option value="">' + (sheltersError ? 'Could not load rescues' : 'No rescues have joined yet') + '</option>';
+        sel.disabled = true;
+        note.textContent = sheltersError
+          ? 'We could not load the list of rescues just now. Please try again in a few minutes, or email hello.tether.dog@gmail.com.'
+          : 'Tether is still signing up its first rescues, so there is no one to send your profile to yet. Email hello.tether.dog@gmail.com and we will let you know when a rescue near you joins.';
+        note.style.display = 'block';
+        const btn = document.getElementById('submit-btn');
+        btn.disabled = true; btn.style.cursor = 'not-allowed'; btn.textContent = 'Signups open when a rescue joins';
+        return;
+      }
+      const opt = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       sel.innerHTML = '<option value="">Select one</option>' +
-        (shelters || []).map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        shelters.map(s => `<option value="${opt(s.id)}">${opt(s.name)}</option>`).join('');
       const pre = new URLSearchParams(location.search).get('shelter');
       if (pre) sel.value = pre;
     })();

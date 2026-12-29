@@ -208,6 +208,15 @@
     .tri-row label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
     .tri-row select { width: 100%; padding: 9px 12px; border: 1px solid #C9C6A0; border-radius: 10px; font-size: 14px; font-family: inherit; background: #FCFBEC; }
     .ruled-row .name-btn { flex-shrink: 0; white-space: nowrap; }
+    .back-btn.solid { background: #0A3323; color: #F7F4D5; }
+    .back-btn.solid:hover { background: #105666; border-color: #105666; }
+    .intake-answer { margin: 6px 0 12px; padding: 14px 16px; border-radius: 12px; background: #E4E8C4; }
+    .intake-answer.none { background: #fde2e2; color: #8a1f1f; }
+    .intake-answer .big { font-family: "Fraunces", serif; font-weight: 700; font-size: 24px; line-height: 1.2; }
+    .intake-answer .small { font-size: 14px; margin-top: 4px; }
+    .intake-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-top: 1px solid #D5D2AE; padding: 9px 0; font-size: 14px; }
+    .intake-row .right { font-family: "Fraunces", serif; font-weight: 700; white-space: nowrap; }
+    .intake-row .tag { font-size: 12px; font-weight: 700; color: #105666; }
   </style>
 </head>
 <body>
@@ -237,6 +246,7 @@
         <div class="grid-head">
           <div class="panel-label" style="margin:0;">Dogs waiting</div>
           <div class="grid-tools">
+            <button class="back-btn solid" style="margin:0;" onclick="openIntake()">Can we take this dog?</button>
             <button class="back-btn" style="margin:0;" onclick="openImport()">Import from a spreadsheet</button>
             <button class="back-btn" style="margin:0;" onclick="downloadDogsCsv()">Download as a spreadsheet</button>
           </div>
@@ -294,6 +304,35 @@
       <div class="modal-actions">
         <button class="cancel-btn" onclick="closeImport()">Cancel</button>
         <button class="save-btn" id="import-go" onclick="runImport()" disabled>Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAN WE TAKE THIS DOG? (check for a foster home before intake) -->
+  <div class="modal-bg" id="intake-bg">
+    <div class="modal" style="max-width: 640px;">
+      <h2>Can we take this dog?</h2>
+      <p class="import-help">Before you say yes to a dog, enter what you know so far. Leave anything you don't know on "Not known yet." Nothing is saved until you choose to add the dog.</p>
+      <div class="two-col">
+        <div class="field"><label for="in-size">Size</label>
+          <select id="in-size" onchange="updateIntake()"><option>small</option><option selected>medium</option><option>large</option></select></div>
+        <div class="field"><label for="in-urgency">Urgency</label>
+          <select id="in-urgency" onchange="updateIntake()"><option value="">None</option><option value="medical">Medical</option><option value="kennel stress">Kennel stress</option><option value="capacity">Capacity emergency</option></select></div>
+        <div class="field"><label for="in-energy">Energy (1 to 5)</label><input type="number" id="in-energy" min="1" max="5" value="3" oninput="updateIntake()"></div>
+        <div class="field"><label for="in-exp">Experience needed</label>
+          <select id="in-exp" onchange="updateIntake()"><option>first-time</option><option selected>some</option><option>experienced</option></select></div>
+      </div>
+      <div class="field"><label>Is this dog safe with...</label>
+        <div class="tri-row">
+          <div><label for="in-kids">Young kids</label><select id="in-kids" onchange="updateIntake()"><option value="unknown">Not known yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+          <div><label for="in-cats">Cats</label><select id="in-cats" onchange="updateIntake()"><option value="unknown">Not known yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+          <div><label for="in-dogs">Other dogs</label><select id="in-dogs" onchange="updateIntake()"><option value="unknown">Not known yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+        </div>
+      </div>
+      <div id="intake-result" role="status"></div>
+      <div class="modal-actions">
+        <button class="cancel-btn" onclick="closeIntake()">Close</button>
+        <button class="save-btn" onclick="intakeToAddDog()">Add this dog to Tether</button>
       </div>
     </div>
   </div>
@@ -1087,6 +1126,66 @@ async function setDogStatus(dogId, status, confirmMsg) {
       if (error) { alert('Import failed, nothing was added: ' + error.message); btn.disabled = false; summarizeImport(); return; }
       closeImport();
       loadAll();
+    }
+
+    // ---------- CAN WE TAKE THIS DOG? ----------
+    // Checks for an available foster home before a dog is taken in. Nothing is saved.
+    function intakeDog() {
+      const e = parseInt(document.getElementById('in-energy').value);
+      return {
+        name: 'this dog', age: null, gender: null,
+        size: document.getElementById('in-size').value,
+        energy: isNaN(e) ? 3 : Math.min(5, Math.max(1, e)),
+        alone_tolerance: 4,
+        exp_needed: document.getElementById('in-exp').value,
+        urgency: document.getElementById('in-urgency').value || null,
+        ok_kids: triRead('in-kids'), ok_cats: triRead('in-cats'), ok_dogs: triRead('in-dogs')
+      };
+    }
+    function openIntake() {
+      ['in-kids', 'in-cats', 'in-dogs'].forEach(id => document.getElementById(id).value = 'unknown');
+      document.getElementById('in-size').value = 'medium';
+      document.getElementById('in-urgency').value = '';
+      document.getElementById('in-energy').value = 3;
+      document.getElementById('in-exp').value = 'some';
+      document.getElementById('intake-bg').style.display = 'flex';
+      updateIntake();
+    }
+    function closeIntake() { document.getElementById('intake-bg').style.display = 'none'; }
+    function updateIntake() {
+      const dog = intakeDog();
+      const fits = matchesFor(dog);
+      const ruled = ruledOutFor(dog);
+      const away = unavailableFor(dog);
+      const willing = hasUnknown(dog) ? fits.filter(m => m.foster.open_unknown).length : null;
+      const head = fits.length === 0
+        ? `<div class="intake-answer none"><div class="big">No available foster fits this dog today.</div><div class="small">${ruled.length} ruled out for safety, ${away.length} would fit but are not available right now.</div></div>`
+        : `<div class="intake-answer"><div class="big">${fits.length} available foster${fits.length === 1 ? '' : 's'} could take this dog today.</div><div class="small">${willing === null ? '' : willing + ' of them ' + (willing === 1 ? 'has' : 'have') + ' said yes to a dog with unknown history. '}${ruled.length} ruled out for safety, ${away.length} not available right now.</div></div>`;
+      const rows = fits.map(m => `
+        <div class="intake-row">
+          <span><button class="name-btn" onclick="closeIntake(); openProfile('${m.foster.id}')">${esc(m.foster.name || 'Unnamed')}</button>
+            <span> · ${esc(m.foster.city || '?')}</span>
+            ${hasUnknown(dog) && m.foster.open_unknown ? ' <span class="tag">· open to unknown history</span>' : ''}
+            ${m.boosted ? ' <span class="tag">· takes emergencies</span>' : ''}</span>
+          <span class="right">${m.score}</span>
+        </div>`).join('');
+      const ruledRows = ruled.map(x => `<div class="intake-row"><span>${esc(x.f.name || 'Unnamed')}</span><span class="why" style="font-style:italic; color:#8a1f1f; text-align:right;">${RULED_LABEL[x.why] || esc(x.why)}</span></div>`).join('');
+      const awayRows = away.map(f => `<div class="intake-row"><span>${esc(f.name || 'Unnamed')}</span><span style="font-style:italic; color:#105666;">${AVAIL_LABEL[availOf(f)].toLowerCase()}</span></div>`).join('');
+      document.getElementById('intake-result').innerHTML = head + rows
+        + (ruledRows ? `<div class="panel-label gap">Ruled out</div>${ruledRows}` : '')
+        + (awayRows ? `<div class="panel-label gap">Would fit, but not available right now</div>${awayRows}` : '');
+    }
+    function intakeToAddDog() {
+      const dog = intakeDog();
+      closeIntake();
+      openModal();
+      document.getElementById('d-size').value = dog.size;
+      document.getElementById('d-energy').value = dog.energy;
+      document.getElementById('d-exp').value = dog.exp_needed;
+      document.getElementById('d-urgency').value = dog.urgency || '';
+      document.getElementById('d-kids').value = triVal(dog.ok_kids);
+      document.getElementById('d-cats').value = triVal(dog.ok_cats);
+      document.getElementById('d-dogs').value = triVal(dog.ok_dogs);
     }
 
     function resetModalFields() {
